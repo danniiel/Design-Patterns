@@ -154,15 +154,90 @@ Design-Patterns/
 
 ---
 
-## 🔜 Patrones Intermedios *(Próximamente)*
+## ✅ Patrones Intermedios
 
-| # | Patrón | Categoría | Estado |
-|---|---|---|---|
-| 7 | Adapter | 🔵 Estructural | 🔲 Pendiente |
-| 8 | Facade | 🔵 Estructural | 🔲 Pendiente |
-| 9 | Command | 🟡 Comportamental | 🔲 Pendiente |
-| 10 | Template Method | 🟡 Comportamental | 🔲 Pendiente |
-| 11 | Prototype | 🟣 Creacional | 🔲 Pendiente |
+### 🔵 7. Adapter — Estructural
+> Permite que interfaces **incompatibles trabajen juntas** sin modificar el código existente.
+
+**Problema que resuelve:** Integrar librerías externas, SDKs legacy o APIs de terceros que tienen un formato diferente al que espera tu sistema.
+
+**Ejercicio implementado:** Sistema de pasarela de pagos que adapta `SistemaBancoColombia` y `PayPalSDK` a una interfaz común `PasarelaPago`, incluyendo conversión de moneda COP → USD.
+
+**Conceptos clave:**
+- Interfaz objetivo que espera el cliente
+- Clase externa incompatible (no se modifica)
+- Adapter que implementa la interfaz y envuelve la clase externa
+- Cliente que solo conoce la interfaz, nunca el SDK
+
+📂 [`src/adapter/`](./src/adapter/)
+
+---
+
+### 🔵 8. Facade — Estructural
+> Proporciona una **interfaz simplificada** a un conjunto de subsistemas complejos.
+
+**Problema que resuelve:** Evita que el cliente tenga que conocer y coordinar múltiples subsistemas. Una sola clase orquesta todo internamente.
+
+**Ejercicio implementado:** Sistema de pedido online donde `TiendaFacade` coordina internamente inventario, pago, envío y notificaciones — el cliente solo llama un método.
+
+**Conceptos clave:**
+- Subsistemas independientes (no se modifican)
+- Clase Facade que los orquesta
+- Cliente que solo interactúa con el Facade
+- Manejo de flujos con validaciones internas
+
+📂 [`src/facade/`](./src/facade/)
+
+---
+
+### 🟡 9. Command — Comportamental
+> Encapsula una **acción como un objeto**, permitiendo ejecutarla, deshacerla y guardarla en historial.
+
+**Problema que resuelve:** Implementar funcionalidad de deshacer/rehacer, colas de tareas, macros o cualquier operación que deba ser reversible o almacenable.
+
+**Ejercicio implementado:** Editor de texto con historial donde `ComandoEscribir`, `ComandoBorrar` y `ComandoReemplazar` se pueden deshacer en orden inverso usando un `Stack`.
+
+**Conceptos clave:**
+- Interfaz `Command` con `ejecutar()` y `deshacer()`
+- Receptor que realiza el trabajo real
+- Comandos concretos que guardan estado antes de actuar
+- Invoker con `Stack` para el historial
+
+📂 [`src/command/`](./src/command/)
+
+---
+
+### 🟡 10. Template Method — Comportamental
+> Define el **esqueleto de un algoritmo** en la clase base, delegando pasos específicos a las subclases.
+
+**Problema que resuelve:** Elimina código duplicado cuando varios procesos siguen los mismos pasos pero con variaciones en algunos de ellos. Los pasos fijos viven en la clase padre, los variables en las subclases.
+
+**Ejercicio implementado:** Pipeline de generación de reportes donde `conectar()` y `cerrarConexion()` son fijos, y `extraerDatos()`, `procesarDatos()` y `generarReporte()` varían entre ReporteVentas, ReporteInventario y ReporteUsuarios.
+
+**Conceptos clave:**
+- Clase abstracta con método `final` (el template)
+- Métodos privados para pasos fijos
+- Métodos abstractos para pasos variables
+- Subclases que solo implementan lo que cambia
+
+📂 [`src/templateMethod/`](./src/templateMethod/)
+
+---
+
+### 🟣 11. Prototype — Creacional
+> Crea nuevos objetos **clonando instancias existentes** en lugar de construirlos desde cero.
+
+**Problema que resuelve:** Evita la construcción costosa de objetos complejos cuando se necesitan múltiples variantes similares. El clon es independiente del original gracias a la copia profunda.
+
+**Ejercicio implementado:** Sistema de personajes de videojuego donde prototipos base (Guerrero, Mago, Arquero) se clonan y personalizan sin afectar el original. Incluye `RegistroPersonajes` como cache de prototipos y copia profunda de listas de habilidades.
+
+**Conceptos clave:**
+- Interfaz `Prototype<T>` genérica
+- Copia profunda vs copia superficial
+- Registro/cache de prototipos base
+- Independencia total entre original y clon
+
+📂 [`src/prototype/`](./src/prototype/)
 
 ---
 
@@ -188,7 +263,7 @@ Design-Patterns/
 **Pasos:**
 1. Clona el repositorio
 ```bash
-git clone https://github.com/danniiel/Design-Patterns.git
+git clone https://github.com/TU_USUARIO/Design-Patterns.git
 ```
 2. Abre el proyecto en tu IDE
 3. Navega al patrón que quieres ejecutar
@@ -207,7 +282,7 @@ git clone https://github.com/danniiel/Design-Patterns.git
 
 ```
 Básicos      ██████████████████████████ 6/6  ✅
-Intermedios  ░░░░░░░░░░░░░░░░░░░░░░░░░░ 0/5  🔲
+Intermedios  ██████████████████████████ 5/5  ✅
 Avanzados    ░░░░░░░░░░░░░░░░░░░░░░░░░░ 0/6  🔲
 ```
 
